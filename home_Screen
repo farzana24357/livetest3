@@ -1,0 +1,79 @@
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import '../recipe.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final String jsonString = 
+  {
+    "recipes": [
+      {
+        "title": "Pasta Carbonara",
+        "description": "Creamy pasta dish with bacon and cheese.",
+        "ingredients": ["spaghetti", "bacon", "egg", "cheese"]
+      },
+      {
+        "title": "Caprese Salad",
+        "description": "Simple and refreshing salad with tomatoes, mozzarella, and basil.",
+        "ingredients": ["tomatoes", "mozzarella", "basil"]
+      },
+      {
+        "title": "Banana Smoothie",
+        "description": "Healthy and creamy smoothie with bananas and milk.",
+        "ingredients": ["bananas", "milk"]
+      },
+      { 
+        "title": "Chicken Stir-Fry",
+        "description": "Quick and flavorful stir-fried chicken with vegetables.",
+        "ingredients": ["chicken breast", "broccoli", "carrot", "soy sauce"]
+      },
+      {
+        "title": "Grilled Salmon",
+        "description": "Delicious grilled salmon with lemon and herbs.",
+        "ingredients": ["salmon fillet", "lemon", "olive oil", "dill"]
+      },
+      {
+        "title": "Vegetable Curry",
+        "description": "Spicy and aromatic vegetable curry.",
+        "ingredients": ["mixed vegetables", "coconut milk", "curry powder"]
+      },
+      {
+        "title": "Berry Parfait",
+        "description": "Layered dessert with fresh berries and yogurt.",
+        "ingredients": ["berries", "yogurt", "granola"]
+      }
+    ]
+  }
+  ''';
+
+  @override
+  Widget build(BuildContext context) {
+    final Map<String, dynamic> jsonMap = json.decode(jsonString);
+    final List<dynamic> recipesJson = jsonMap['recipes'];
+    final List<Recipe> recipes =
+    recipesJson.map((json) => Recipe.fromJson(json)).toList();
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Recipe List')),
+      body: ListView.builder(
+        itemCount: recipes.length,
+        itemBuilder: (context, index) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6.0, horizontal: 12.0),
+            child: ListTile(
+              leading: const Icon(Icons.restaurant_menu),
+              title: Text(recipes[index].title),
+              subtitle: Text(recipes[index].description),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
